@@ -212,7 +212,7 @@ Route::prefix('v2/kds')->group(function () {
      * ORDERS
      */
     //Auth /api/v2/kds/orders
-    Route::prefix('orders')->name('orders.')->group(function () {
+    Route::prefix('orders')->name('kds.orders.')->group(function () {
         Route::middleware('auth:api')->group(function () {
             Route::get('/{finished}', [API\KDS\OrdersController::class, 'index'])->name('index');
             Route::get('/finishItem/{orderid}/{itemId}/{isDBtypeOrder}', [API\KDS\OrdersController::class, 'finishItem'])->name('finishItem');

@@ -2,57 +2,34 @@
 
 namespace Modules\Mailchimp\Listeners;
 
-require __DIR__.'/../vendor/autoload.php';
-use MailchimpMarketing\ApiClient;
-use MailchimpMarketing\ApiException;
-
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
+use App\Mail\VendorWelcome;
 
 class MailchimpUser
 {
 
+    public function handleNewVendor($event)
+    {
+        $user = $event->user;
+        $vendor = $event->vendor;
 
-    public function handleNewVendor($event){
-        if(strlen(config('mailchimp.mc_api','')>3)){
-            $user=$event->user;
-            $vendor=$event->vendor;
-
-            $mailchimp =  new ApiClient();
-
-            $mailchimp->setConfig([
-                'apiKey' => config('mailchimp.mc_api'),
-                'server' => config('mailchimp.mc_server')
-            ]);
-
-
-            $list_id = config('mailchimp.mc_list');
-
-            try {
-                $response = $mailchimp->lists->addListMember($list_id, [
-                    "email_address" => $user->email,
-                    "status" => "subscribed",
-                    "merge_fields" => [
-                        "FNAME" =>$user->name,
-                        "PHONE" =>$user->phone,
-                        "VENDOR"=>$vendor->name
-                    ]
-                ]);
-            } catch (ApiException $e) {
-            // dd( $e->getMessage())
-                //echo $e->getMessage();
-            }
+        try {
+            Mail::to($user->email)->send(new VendorWelcome($vendor));
+        } catch (\Exception $e) {
+            Log::error('Vendor welcome mail failed: ' . $e->getMessage());
         }
-        
 
+        // If you still want to keep Mailchimp list sync, you can add it here
+        // using config('mailchimp.*') values. For now we only send SMTP mail.
     }
 
 
     public function subscribe($events)
-        {
-            $events->listen(
-                'App\Events\NewVendor',
-                [MailchimpUser::class, 'handleNewVendor']
-            );
-        }
+    {
+        $events->listen(
+            'App\\Events\\NewVendor',
+            [MailchimpUser::class, 'handleNewVendor']
+        );
+    }
 }
-
-?>
