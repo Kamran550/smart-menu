@@ -1,0 +1,9 @@
+{
+    "name": "Feedback",
+    "alias": "feedback",
+    "description": "Customer feedback and ratings for restaurants",
+    "active": true,
+    "providers": [
+        "Modules\\Feedback\\Providers\\FeedbackServiceProvider"
+    ]
+}

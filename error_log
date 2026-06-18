@@ -1,0 +1,5 @@
+[12-Nov-2024 19:35:17 Asia/Baku] PHP Fatal error:  Cannot redeclare App\Http\Kernel::$middleware in /home/p6cbdnthwl73/public_html/app/Http/Kernel.php on line 28
+[12-Nov-2024 19:37:29 Asia/Baku] PHP Fatal error:  Cannot redeclare App\Http\Kernel::$middleware in /home/p6cbdnthwl73/public_html/app/Http/Kernel.php on line 29
+[12-Nov-2024 19:41:02 Asia/Baku] PHP Fatal error:  Cannot redeclare App\Http\Kernel::$middleware in /home/p6cbdnthwl73/public_html/app/Http/Kernel.php on line 29
+[13-Nov-2024 02:12:03 Asia/Baku] PHP Warning:  Array to string conversion in /home/p6cbdnthwl73/public_html/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php on line 127
+[13-Nov-2024 02:12:03 Asia/Baku] PHP Warning:  Array to string conversion in /home/p6cbdnthwl73/public_html/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php on line 127
